@@ -13,9 +13,10 @@ gdal.UseExceptions()
 ogr.UseExceptions()
 
 S, I, R = ogr.OFTString, ogr.OFTInteger, ogr.OFTReal
+# This URL is the anonymous, public download directory published by IBGE.
 CNEFE_SOURCE = (
     'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/'
-    'Censo_Demografico_2022/Arquivos_CNEFE/CSV/'
+    'Censo_Demografico_2022/Arquivos_CNEFE/CSV/'  # pragma: allowlist secret
 )
 
 
@@ -154,8 +155,8 @@ def generate(args, output, check=lambda: None):
         srs = osr.SpatialReference()
         srs.ImportFromEPSG(4674)
         srs.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
-    layer_name = source_layer.GetName().replace('"', '""')
-    mesh = raw.ExecuteSQL(f'SELECT * FROM "{layer_name}" ORDER BY CD_SETOR', dialect='SQLITE')
+    # The pipeline writes the selected input layer to this fixed name.
+    mesh = raw.ExecuteSQL('SELECT * FROM setores ORDER BY CD_SETOR', dialect='SQLITE')
     codes = {str(feature['CD_SETOR']).removesuffix('P'): feature['CD_MUN'] for feature in mesh}
     by_sector = select_choices(votes, recovered, codes)
     points_by_sector, nearest_by_city = nearest_votes(mesh, by_sector, srs, check)

@@ -4,7 +4,7 @@ description=Builds estimated neighborhood polygons in Brazil from census tracts 
 about=GeraBairro assigns neighborhood names to census tracts using the Brazilian 2022 CNEFE address register, filters spatially isolated votes, and resolves disconnected tracts. It exports a GeoPackage and an HTML audit report.
     The plugin runs locally in QGIS 3 and uses the GDAL Python bindings bundled with QGIS. Shapely 2 is optional for faster boundary analysis; the native QGIS spatial index works without it.
     Address names and tract boundaries are user-provided. The output is an estimate, and the current interface is in Brazilian Portuguese.
-version=1.3.0
+version=1.3.1
 qgisMinimumVersion=3.28
 qgisMaximumVersion=3.99
 author=Bruno Toniolo
@@ -18,4 +18,4 @@ icon=icone.png
 tags=IBGE,CNEFE,Brazil,census tracts,neighborhoods,vector
 experimental=False
 deprecated=False
-changelog=1.3.0 - Added publication metadata, an offline help page and PDF export, a Vector menu entry, and a synthetic example.
+changelog=1.3.1 - Enforced contiguity checks in optimized Python, replaced interpolated queries with fixed SQL, validated municipality codes, and documented a public IBGE URL flagged by the secret scanner.

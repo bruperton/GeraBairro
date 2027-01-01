@@ -1,6 +1,7 @@
 """Reassign isolated tracts on the shared-boundary graph."""
 from collections import Counter, defaultdict
 import csv
+import re
 from heapq import heappop, heappush
 import shutil
 
@@ -64,11 +65,13 @@ def elect(records, graph, votes):
                 continue
             assigned[node] = label
             offer(node)
-        assert all(i in assigned for i in connected)
+        if not all(i in assigned for i in connected):
+            raise ValueError('Há setores sem atribuição após o ajuste de contiguidade.')
         verified = defaultdict(list)
         for i in connected:
             verified[assigned[i]].append(i)
-        assert all(len(list(components(graph,members))) == 1 for members in verified.values())
+        if any(len(list(components(graph, members))) != 1 for members in verified.values()):
+            raise ValueError('Há áreas desconectadas após o ajuste de contiguidade.')
     return initial, assigned, ids
 
 
@@ -91,7 +94,10 @@ def process(args, stage, check=lambda: None, progress=lambda value: None):
     layer = ds.GetLayerByName('setores_classificados')
     srs = layer.GetSpatialRef().Clone()
     votes,removed = read_inputs(args)
-    cities = sorted({feature['cd_mun'] for feature in layer})
+    municipal_codes = {feature['cd_mun'] for feature in layer}
+    if any(code is None or re.fullmatch(r'[0-9]{7}', code) is None for code in municipal_codes):
+        raise ValueError('CD_MUN precisa conter um código IBGE de sete dígitos em todos os setores.')
+    cities = sorted(municipal_codes)
     old_index = next(i for i in range(ds.GetLayerCount())
                      if ds.GetLayerByIndex(i).GetName() == 'bairros_por_setor')
     ds.DeleteLayer(old_index)

@@ -78,11 +78,18 @@ def write_report(db, path, package, mesh, layer, addresses):
     )
     cards = ''.join(f'<div><dt>{label}</dt><dd>{number(value)}</dd></div>' for label, value in metrics)
 
-    def distribution(field):
+    methods = db.execute("""
+        SELECT metodo_atribuicao, count(*) FROM setores_classificados
+        GROUP BY metodo_atribuicao ORDER BY count(*) DESC, metodo_atribuicao
+    """)
+    statuses = db.execute("""
+        SELECT status, count(*) FROM setores_classificados
+        GROUP BY status ORDER BY count(*) DESC, status
+    """)
+
+    def distribution(rows):
         return [(label or 'Sem informação', number(count), share(count, sectors))
-                for label, count in db.execute(
-                    f'''SELECT {field}, count(*) FROM setores_classificados
-                        GROUP BY {field} ORDER BY count(*) DESC, {field}''')]
+                for label, count in rows]
 
     coverage = [
         (f'{city} ({code})', number(total), number(voted), number(changed),
@@ -105,10 +112,10 @@ def write_report(db, path, package, mesh, layer, addresses):
 <a href="#diagnostico">Diagnóstico</a> <a href="#municipios">Municípios</a> <a href="#fontes">Fontes</a></nav>
 <section id="resumo"><h2>Resumo da saída</h2><dl>{cards}</dl></section>
 <section id="atribuicao"><h2>Método de atribuição final</h2>
-{table(('Método', 'Setores', 'Participação'), distribution('metodo_atribuicao'))}</section>
+{table(('Método', 'Setores', 'Participação'), distribution(methods))}</section>
 <section id="diagnostico"><h2>Evidência antes do ajuste de contiguidade</h2>
 <p>O diagnóstico registra a força da votação inicial. Um setor pode ter recebido outro bairro no ajuste por divisa.</p>
-{table(('Diagnóstico inicial', 'Setores', 'Participação'), distribution('status'))}</section>
+{table(('Diagnóstico inicial', 'Setores', 'Participação'), distribution(statuses))}</section>
 <section id="municipios"><h2>Resultados por município</h2>
 <p>A coluna “Por voto” conta os setores com eleição inicial pelo CNEFE. “Ajustados” conta as mudanças de bairro por contiguidade.</p>
 {table(('Município (IBGE)', 'Setores', 'Por voto', 'Ajustados', 'Votos excluídos', 'Áreas'), coverage)}</section>
