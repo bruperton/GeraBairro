@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeraBairro - Guia do usuário / User guide</title>
+<style>
+body{font-family:system-ui,sans-serif;color:#192e30;line-height:1.55;max-width:48rem;margin:2rem auto;padding:0 1rem}
+h1,h2,h3{color:#0a5d57} h2{border-bottom:1px solid #c4d8d7;padding-bottom:.25rem}
+a{color:#0a5d57} dt{font-weight:700} dd{margin:0 0 .6rem}
+</style>
+</head>
+<body>
+<h1>GeraBairro</h1>
+<p>Guia do usuário · <a href="#english">English user guide</a></p>
+<h2>Executar no QGIS</h2>
+<ol>
+<li>Abra <strong>Vetor → GeraBairro → Gerar bairros do CNEFE</strong> ou clique no ícone na barra de ferramentas.</li>
+<li>Selecione a malha de setores em GeoPackage, Shapefile ou GeoJSON, com polígonos e SRC definido. A camada precisa dos campos <code>CD_SETOR</code>, <code>CD_MUN</code> e <code>NM_MUN</code>. Se existirem juntos, <code>CD_BAIRRO</code> e <code>NM_BAIRRO</code> fornecem uma referência adicional.</li>
+<li>Selecione o CSV do CNEFE ou o ZIP do IBGE que contém o CSV. O plugin lê <code>COD_SETOR</code> e <code>DSC_LOCALIDADE</code> (ou <code>DS_LOCALIDADE</code>). Os campos <code>LATITUDE</code>, <code>LONGITUDE</code> e <code>NV_GEO_COORD</code> habilitam a associação e o filtro espaciais.</li>
+<li>Escolha nomes novos para o GeoPackage e o relatório HTML. Clique em <strong>Gerar bairros</strong>. Ao concluir, use <strong>Abrir relatório</strong> para consultar as estatísticas no navegador.</li>
+</ol>
+<h2>Como é feita a classificação</h2>
+<p>Os registros são ligados pelo código do setor. Se o código estiver ausente da malha, uma coordenada de nível 1 ou 2 pode recuperar o vínculo se cair dentro de um único setor do mesmo município.</p>
+<p>O plugin agrupa os votos de cada nome em células de 0,002°. O filtro atua quando existem pelo menos duas células ocupadas e 45 registros georreferenciados elegíveis. Se o maior grupo tem pelo menos 40 registros, os grupos isolados com até 15% do apoio dele perdem seus votos. Os registros continuam na contagem de endereços.</p>
+<p>Vence o nome mais votado. Empates são resolvidos pelo apoio no município e pela ordem alfabética da chave normalizada. Sem voto, o plugin usa o bairro indicado na malha, o bairro eleito do setor mais próximo no município ou o nome municipal como referência.</p>
+<p>Na etapa de contiguidade, o bloco vizinho com mais apoio é preservado. Setores isolados podem mudar para áreas com as quais compartilham uma divisa. Por fim, a geometria é dissolvida por área.</p>
+<h2>Como ler a saída</h2>
+<dl>
+<dt>Bairros por setor</dt><dd>Polígonos estimados a partir dos setores. Use <code>id_area</code> para distinguir áreas separadas.</dd>
+<dt>Setores classificados</dt><dd>Nome final, nome anterior ao ajuste, método e votos.</dd>
+<dt>Cobertura municipal e votos isolados</dt><dd>Totais por município e auditoria dos votos removidos, por setor e nome.</dd>
+</dl>
+<p>Se a leitura do CSV falhar, confira a codificação e os cabeçalhos. Se os códigos não corresponderem, confira se a malha e o cadastro abrangem a mesma região. O relatório contém contagens agregadas, e os polígonos representam estimativas.</p>
+<p>Para uma cópia offline, use <strong>Salvar guia em PDF</strong> no menu do plugin.</p>
+<p><a href="https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/">CNEFE 2022 - IBGE</a></p>
+<h2 id="english" lang="en">English user guide</h2>
+<div lang="en">
+<h3>Run the plugin</h3>
+<ol>
+<li>Open <strong>Vector → GeraBairro → Gerar bairros do CNEFE</strong> or click the toolbar icon. The interface labels are in Brazilian Portuguese.</li>
+<li>Choose a polygon tract layer with a defined CRS and fields <code>CD_SETOR</code>, <code>CD_MUN</code>, and <code>NM_MUN</code>. Supported formats include GeoPackage, Shapefile, and GeoJSON.</li>
+<li>Choose the CNEFE CSV or ZIP. It must include <code>COD_SETOR</code> and <code>DSC_LOCALIDADE</code> (or <code>DS_LOCALIDADE</code>). The fields <code>LATITUDE</code>, <code>LONGITUDE</code>, and <code>NV_GEO_COORD</code> enable spatial recovery and voting filters.</li>
+<li>Select new filenames for both the GeoPackage and HTML report, then click <strong>Gerar bairros</strong> (Generate neighborhoods). Use <strong>Abrir relatório</strong> (Open report) to review the results.</li>
+</ol>
+<h3>Method and interpretation</h3>
+<p>Records are matched by tract code, with coordinate matching used when that code is missing from the layer and a level 1 or 2 point lies inside a unique tract in the same municipality. The filter removes votes from small, spatially isolated clusters for the same normalized neighborhood name. The most frequent name wins. Unnamed tracts can take the name from the tract layer, a nearby tract within the municipality, or the municipality as a reference.</p>
+<p>The contiguity check can reassign separated tracts to an adjacent area, and then merges tracts into neighborhood polygons. The output includes classified tracts, dissolved areas, municipality-level coverage, and an audit of removed votes. The polygons are estimates based on the supplied census tracts.</p>
+</div>
+</body>
+</html>

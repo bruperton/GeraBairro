@@ -1,0 +1,7 @@
+{"type":"FeatureCollection","features":[
+{"type": "Feature", "properties": {"CD_SETOR": "355030848000001", "CD_MUN": "3550308", "NM_MUN": "Município sintético"}, "geometry": {"type": "Polygon", "coordinates": [[[-46.675, -23.53], [-46.6725, -23.53], [-46.6725, -23.5275], [-46.675, -23.5275], [-46.675, -23.53]]]}},
+{"type": "Feature", "properties": {"CD_SETOR": "355030848000002", "CD_MUN": "3550308", "NM_MUN": "Município sintético"}, "geometry": {"type": "Polygon", "coordinates": [[[-46.6725, -23.53], [-46.67, -23.53], [-46.67, -23.5275], [-46.6725, -23.5275], [-46.6725, -23.53]]]}},
+{"type": "Feature", "properties": {"CD_SETOR": "355030848000003", "CD_MUN": "3550308", "NM_MUN": "Município sintético"}, "geometry": {"type": "Polygon", "coordinates": [[[-46.67, -23.53], [-46.6675, -23.53], [-46.6675, -23.5275], [-46.67, -23.5275], [-46.67, -23.53]]]}},
+{"type": "Feature", "properties": {"CD_SETOR": "355030848000004", "CD_MUN": "3550308", "NM_MUN": "Município sintético"}, "geometry": {"type": "Polygon", "coordinates": [[[-46.6675, -23.53], [-46.665, -23.53], [-46.665, -23.5275], [-46.6675, -23.5275], [-46.6675, -23.53]]]}},
+{"type": "Feature", "properties": {"CD_SETOR": "355030848000005", "CD_MUN": "3550308", "NM_MUN": "Município sintético"}, "geometry": {"type": "Polygon", "coordinates": [[[-46.665, -23.53], [-46.6625, -23.53], [-46.6625, -23.5275], [-46.665, -23.5275], [-46.665, -23.53]]]}}
+]}
